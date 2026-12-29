@@ -1,0 +1,3 @@
+#!/bin/sh
+# 打成 dist/ 文件夹
+exec node "$(dirname "$0")/build.mjs" "$@"

@@ -1,0 +1,10 @@
+/* 问件事答案页画好的样子，跟 问件事.html 一起留着，接的时候用 */
+/* 问事答案：天色偏凉，走到“怎么做更好”光才进来 */
+.dusk{background:linear-gradient(#cfd9d8 0,#cfd9d8 900px,#dfe5e0 1500px,var(--wall))}
+.dusk .signs .on img{box-shadow:0 0 0 4px #cfd9d8,0 0 0 7px var(--red)}
+.better{margin-bottom:60px}
+.slope{display:block;width:100%;height:110px;margin-bottom:-1px}
+.lit{position:relative;overflow:hidden;background:linear-gradient(#ffe9bf,#ffdc9c);padding:6px 0 46px}
+.lit h2{font:400 46px/1.2 Lub,NotoQ,var(--sys)}
+.lit .key{text-wrap:balance;font-size:27px;font-weight:800;line-height:1.55;margin-top:14px}
+

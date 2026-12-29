@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+tools/画图/渲染/
+tools/字体/原件/
+试跑/
+dist/
+.venv/

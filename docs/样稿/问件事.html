@@ -1,0 +1,78 @@
+<!-- 问件事画好的样子，答案是写死的，没接上，也不会打包出去。接的时候从这里取。 -->
+<!-- 问件事，填写 -->
+<section class="view form-view blue" id="ask" hidden aria-label="问件事，填写">
+  <div class="room">
+    <div class="beam" aria-hidden="true"></div>
+    <i class="leaf leaf-b" aria-hidden="true"></i>
+    <form id="form-ask" class="form">
+      <a class="back" href="#home">返回</a>
+      <h1>想问哪一样？</h1>
+      <fieldset>
+        <legend class="sr">先选一样</legend>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="求财"><span>求财</span></label>
+          <label><input type="radio" name="kind" value="感情" checked><span>感情</span></label>
+          <label><input type="radio" name="kind" value="工作"><span>工作</span></label>
+        </div>
+      </fieldset>
+      <label class="field"><span>再写一句，想问什么</span><textarea id="q" rows="3" maxlength="60">谈了两年的对象，这段感情能不能成？</textarea></label>
+      <p class="err" id="err-ask" role="alert"></p>
+      <div class="go-wrap"><button class="go">看看行不行</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- 问件事，答案 -->
+<section class="view answer dusk" id="ask-answer" hidden aria-label="问件事，答案">
+  <div class="scene scene-answer" data-scene="ask">
+    <canvas aria-hidden="true"></canvas>
+    <div class="on-wall">
+      <a class="back" href="#ask">返回</a>
+      <p class="when"><span>你问：谈了两年的对象，</span><span>这段感情能不能成？</span></p>
+      <h1 class="verdict"><span class="v-m">现在</span><span class="v-l">不合适，</span><span class="v-m">先别定</span></h1>
+    </div>
+    <p class="on-floor">眼下硬往前推，<br>不顺的地方会更多。</p>
+  </div>
+  <div class="demo-note" hidden>这是样稿，答案是写好的，只演示感情这一问。</div>
+  <ul class="signs" aria-label="门的三种样子">
+    <li><img src="图/蓝门-开.webp" alt=""><span>合适</span></li>
+    <li><img src="图/蓝门-半.webp" alt=""><span>一半一半</span></li>
+    <li class="on"><img src="图/蓝门-关.webp" alt=""><span>不合适</span></li>
+  </ul>
+
+  <div class="wrap pair">
+    <section class="say">
+      <h2>为什么</h2>
+      <p>这件事现在阻力多，两个人心里都还没拿定主意。</p>
+    </section>
+    <section class="say">
+      <h2>会是什么情况</h2>
+      <p>容易反反复复，今天说好，明天又犹豫。</p>
+      <p>麻烦多半从小事、从身边人的话里起来，磕碰也免不了。</p>
+    </section>
+  </div>
+
+  <section class="better">
+    <svg class="slope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V101H0V100z" fill="#ffe9bf"/></svg>
+    <div class="lit">
+      <i class="leaf leaf-c" aria-hidden="true"></i>
+      <div class="wrap">
+        <h2>怎么做更好</h2>
+        <p>别赶着见家长、领证，也别一气之下说分手。</p>
+        <p class="key">先把最放心不下的那件事当面谈清楚，看清了再决定。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="early again">
+      <img src="图/蓝门-半.webp" alt="">
+      <div>
+        <h2>什么时候再看</h2>
+        <p>等事情有了新变化，再来问一次。同一件事别一天问好几遍。</p>
+      </div>
+    </section>
+    <a class="go go-link plain" href="#home">回首页</a>
+  </div>
+</section>
+
