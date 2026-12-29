@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e6e7dc">
+<title>有门道</title>
+<meta name="description" content="去不去，行不行，推门看看。打麻将、求财、感情、工作，照古书的说法，用大白话答。准不准没验证过，图个参考。">
+<meta name="apple-mobile-web-app-title" content="有门道">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="有门道">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="有门道">
+<meta property="og:description" content="去不去，行不行，推门看看。打麻将、求财、感情、工作，照古书的说法，用大白话答。">
+<meta property="og:url" content="https://viva-studio-ai.github.io/youmendao/">
+<meta property="og:image" content="https://viva-studio-ai.github.io/youmendao/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="老屋里一红一蓝两扇门，写着：有门道">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="样式.css">
+</head>
+<body>
+
+<main>
+
+<!-- 首页 -->
+<section class="view" id="home" aria-label="首页">
+  <div class="scene scene-home">
+    <canvas aria-hidden="true"></canvas>
+    <i class="leaf leaf-a" aria-hidden="true"></i>
+    <header class="home-head">
+      <p class="brand">有门道<small>去不去，行不行，推门看看</small></p>
+      <h1>去打麻将，<br>还是有事想问？</h1>
+    </header>
+    <a class="log-link" href="#log">以前的记录</a>
+    <a class="door-link dl-mj" href="#mj" data-open="mj" aria-label="打麻将：能不能去，几点去，坐哪里">
+      <span>能不能去<br>几点去、坐哪里</span>
+    </a>
+    <a class="door-link dl-ask" href="#ask" data-open="ask" aria-label="问件事：求财、感情、工作">
+      <span>求财、感情<br>工作</span>
+    </a>
+    <a class="pending" id="pending" href="#log" hidden><span></span><b>回来点一下</b></a>
+  </div>
+</section>
+
+<!-- 打麻将，填写 -->
+<section class="view form-view" id="mj" hidden aria-label="打麻将，填写">
+  <div class="room">
+    <div class="beam" aria-hidden="true"></div>
+    <i class="leaf leaf-b" aria-hidden="true"></i>
+    <form id="form-mj" class="form" novalidate>
+      <a class="back" href="#home">返回</a>
+      <h1>什么时候去打？</h1>
+
+      <fieldset>
+        <legend>哪天</legend>
+        <div class="days">
+          <label><input type="radio" name="day" value="today" checked><span><b>今天</b><i id="d0"></i></span></label>
+          <label><input type="radio" name="day" value="tomorrow"><span><b>明天</b><i id="d1"></i></span></label>
+          <label class="pick"><input type="radio" name="day" value="pick"><span><b>选日期</b><i id="d2">别的日子</i></span>
+            <input type="date" id="date" aria-label="选日期"></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>几点到几点</legend>
+        <div class="quick" id="quick"></div>
+        <div class="hours">
+          <span class="sel"><select id="from" aria-label="几点开始"></select></span>
+          <em>到</em>
+          <span class="sel"><select id="to" aria-label="几点结束"></select></span>
+        </div>
+        <div class="panes" id="panes" aria-hidden="true"></div>
+      </fieldset>
+
+      <div class="field city">
+        <label for="city">在哪个城市</label>
+        <input type="text" id="city" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="打字找，比如：广州"
+          role="combobox" aria-expanded="false" aria-controls="city-list" aria-autocomplete="list">
+        <ul id="city-list" role="listbox" aria-label="城市" hidden></ul>
+      </div>
+      <p class="err" id="err-mj" role="alert"></p>
+      <div class="go-wrap"><button class="go">看看能不能去</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- 打麻将，答案：内容由 答案.js 填 -->
+<section class="view answer" id="mj-answer" hidden aria-label="打麻将，答案">
+  <div class="scene scene-answer">
+    <canvas aria-hidden="true"></canvas>
+    <i class="leaf leaf-a" aria-hidden="true"></i>
+    <div class="on-wall">
+      <a class="back" href="#mj">返回</a>
+      <p class="when" id="a-when"></p>
+      <h1 class="verdict" id="a-head"></h1>
+    </div>
+    <div class="on-floor">
+      <p class="left" id="a-left"></p>
+      <p class="sub" id="a-sub"></p>
+      <p class="unproven" id="a-unproven" data-fit>古书的说法，没验证过，图个乐，别照着下注。</p>
+      <section class="why" id="a-why"><h2>为什么</h2><p></p></section>
+    </div>
+  </div>
+
+  <section class="hoursband" id="a-slots">
+    <h2>哪个时间段好</h2>
+    <ol></ol>
+  </section>
+
+  <section class="wrap say" id="a-happen"><h2>会是什么情况</h2></section>
+
+  <section class="seat" id="a-seat">
+    <div class="seat-text"><h2>坐哪里</h2><p class="seat-main"></p><p class="seat-note"></p></div>
+    <div class="seat-fig"><div class="seat-pics"></div><p class="seat-square"></p></div>
+  </section>
+
+  <div class="wrap pair">
+    <section class="wear" id="a-wear">
+      <div><h2>穿什么</h2><p class="wear-main"></p><p class="wear-note"></p></div>
+      <div class="rail-wrap"><div class="rail"></div><p class="tag">图个彩头</p></div>
+    </section>
+    <section class="early" id="a-fall">
+      <img src="图/门-半.webp" alt="">
+      <div><h2></h2><p></p></div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <details class="book" id="a-book">
+      <summary>为什么这么说</summary>
+      <div class="pages"></div>
+    </details>
+    <section class="tally">
+      <p id="a-tally"></p>
+      <div class="dots" aria-hidden="true"></div>
+      <a class="go go-link" id="a-done" href="#log">打完回来点一下</a>
+    </section>
+  </div>
+</section>
+
+<!-- 打完回来点一下 -->
+<section class="view" id="done" hidden aria-label="打完回来点一下">
+  <div class="felt">
+    <div class="feltlight" aria-hidden="true"></div>
+    <a class="back" id="done-back" href="#home">返回</a>
+    <h1>打完回来<br>点一下</h1>
+    <p class="when" id="done-when"></p>
+    <div class="tiles" role="group" aria-label="这场结果">
+      <button type="button" data-r="win" aria-label="赢了"><span>赢<br>了</span></button>
+      <button type="button" data-r="lose" aria-label="输了"><span>输<br>了</span></button>
+      <button type="button" data-r="even" aria-label="打平"><span>打<br>平</span></button>
+    </div>
+    <div class="saved" role="status"></div>
+  </div>
+</section>
+
+<!-- 以前的记录 -->
+<section class="view" id="log" hidden aria-label="以前的记录">
+  <div class="wrap log">
+    <a class="back" href="#home">返回</a>
+    <h1>以前的记录</h1>
+    <nav class="tabs" aria-label="看哪一种"><a href="#log/mj" id="tab-mj">打麻将</a><a href="#log/ask" id="tab-ask">问件事</a></nav>
+    <div id="log-mj"><div class="score" id="score"></div><ul class="games" id="games"></ul></div>
+    <div id="log-ask" hidden><div class="score" id="w-score"></div><ul class="games" id="w-games"></ul></div>
+    <div class="spare" id="spare">
+      <p class="nudge" id="nudge" hidden></p>
+      <p class="keep" id="keep"></p>
+      <div class="row"><button type="button" id="save-out">存一份</button><button type="button" id="read-in">读回来</button><button type="button" id="told" hidden>知道了</button></div>
+      <input type="file" id="spare-file" accept=".json,application/json" aria-label="选存好的那份记录" hidden>
+      <p class="said" id="said" role="status"></p>
+    </div>
+    <div class="wipe" id="wipe"></div>
+  </div>
+</section>
+
+<!-- 问件事，填写 -->
+<section class="view form-view blue" id="ask" hidden aria-label="问件事，填写">
+  <div class="room">
+    <div class="beam" aria-hidden="true"></div>
+    <i class="leaf leaf-b" aria-hidden="true"></i>
+    <form id="form-ask" class="form" novalidate>
+      <a class="back" href="#home">返回</a>
+      <h1>想问哪一样？</h1>
+      <fieldset>
+        <legend class="sr">先点一样</legend>
+        <div class="kinds">
+          <label><input type="radio" name="kind" value="cai"><span>求财</span></label>
+          <label><input type="radio" name="kind" value="qing"><span>感情</span></label>
+          <label><input type="radio" name="kind" value="gong"><span>工作</span></label>
+        </div>
+      </fieldset>
+      <div id="w-more" hidden>
+        <fieldset>
+          <legend>哪种情况最像</legend>
+          <div class="chips" id="w-stages"></div>
+          <p class="box" id="w-invest" data-fit hidden>别照这个去投钱。股票、基金、借钱投资、赌，这里都不管。</p>
+        </fieldset>
+        <fieldset id="w-sex" hidden>
+          <legend>你是</legend>
+          <div class="chips three">
+            <label><input type="radio" name="sex" value="m"><span>男</span></label>
+            <label><input type="radio" name="sex" value="f"><span>女</span></label>
+            <label><input type="radio" name="sex" value="" checked><span>不说</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="w-ref" hidden>
+          <legend>有没有人推荐你</legend>
+          <div class="chips three">
+            <label><input type="radio" name="ref" value="yes"><span>有</span></label>
+            <label><input type="radio" name="ref" value="no"><span>没有</span></label>
+            <label><input type="radio" name="ref" value="" checked><span>不说</span></label>
+          </div>
+        </fieldset>
+        <div class="field city">
+          <label for="w-city">你在哪个城市</label>
+          <input type="text" id="w-city" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="打字找，比如：广州"
+            role="combobox" aria-expanded="false" aria-controls="w-city-list" aria-autocomplete="list">
+          <ul id="w-city-list" role="listbox" aria-label="城市" hidden></ul>
+        </div>
+      </div>
+      <div class="notes">
+        <p class="hint" data-fit>看病、怀孕、打官司的事，这里不答，找医生、律师。</p>
+        <a class="sos" href="#stop" data-fit>想不开、有人伤害你，**点这里**</a>
+      </div>
+      <p class="err" id="err-ask" role="alert"></p>
+      <div class="go-wrap"><button class="go">看看行不行</button></div>
+    </form>
+  </div>
+</section>
+
+<!-- 想不开、有人伤害你：给当地的电话 -->
+<section class="view form-view blue" id="stop" hidden aria-label="先找人帮你">
+  <div class="room">
+    <div class="beam" aria-hidden="true"></div>
+    <div class="form">
+      <a class="back" href="#ask">返回</a>
+      <h1>先找人帮你</h1>
+      <p class="soon" data-fit>先离开让你害怕的地方，找身边信得过的人陪着你。</p>
+      <ul class="calls" id="stop-calls"></ul>
+      <div class="go-wrap"><a class="go" href="#ask">回去</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 问件事，答案：内容由 问事.js 填 -->
+<section class="view answer dusk" id="ask-answer" hidden aria-label="问件事，答案">
+  <div class="scene scene-answer">
+    <canvas aria-hidden="true"></canvas>
+    <div class="on-wall">
+      <a class="back" href="#ask">返回</a>
+      <p class="when" id="w-when"></p>
+      <h1 class="verdict" id="w-head"></h1>
+    </div>
+    <div class="on-floor">
+      <p class="left" id="w-left"></p>
+      <p class="twice" id="w-twice"></p>
+      <p class="sub" id="w-sub"></p>
+      <p class="unproven" id="w-unproven" data-fit>古书的说法，没验证过，当个参考。</p>
+      <p class="box" id="w-notice"></p>
+      <section class="why" id="w-why"><h2>为什么</h2><p></p></section>
+    </div>
+  </div>
+
+  <section class="wrap say" id="w-happen"><h2>会是什么情况</h2></section>
+  <p class="wrap box" id="w-money" data-fit>别照这个去投钱。股票、基金、借钱投资、赌，这里都不管。</p>
+
+  <section class="better" id="w-advice">
+    <svg class="slope" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M100 0V101H0V100z" fill="#ffe9bf"/></svg>
+    <div class="lit">
+      <i class="leaf leaf-c" aria-hidden="true"></i>
+      <div class="wrap"><h2></h2><p class="key"></p></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="early" id="w-again">
+      <img src="图/蓝门-半.webp" alt="">
+      <div><h2>什么时候再看</h2><p></p></div>
+    </section>
+    <p class="read" id="w-read"></p>
+    <details class="book" id="w-book">
+      <summary>为什么这么说</summary>
+      <div class="pages"></div>
+    </details>
+    <section class="tally">
+      <p id="w-tally"></p>
+      <div class="dots" aria-hidden="true"></div>
+      <a class="go go-link" id="w-done-link" href="#log">有结果了点一下</a>
+      <p class="careful" id="w-careful"></p>
+    </section>
+  </div>
+</section>
+
+<!-- 问件事，有结果了点一下 -->
+<section class="view" id="w-done" hidden aria-label="有结果了点一下">
+  <div class="felt slate">
+    <div class="feltlight" aria-hidden="true"></div>
+    <a class="back" id="w-done-back" href="#home">返回</a>
+    <h1>有结果了<br>点一下</h1>
+    <p class="when" id="w-done-when"></p>
+    <p class="said-then" id="w-done-said"></p>
+    <div class="tiles" role="group" aria-label="说中了没有">
+      <button type="button" data-r="yes" aria-label="说中了"><span>说中<br>了</span></button>
+      <button type="button" data-r="no" aria-label="没说中"><span>没说<br>中</span></button>
+      <button type="button" data-r="unknown" aria-label="还不知道"><span>还不<br>知道</span></button>
+    </div>
+    <div class="saved" role="status"></div>
+  </div>
+</section>
+
+</main>
+<div class="flood" aria-hidden="true"></div>
+<script type="module" src="脚本.js"></script>
+</body>
+</html>
